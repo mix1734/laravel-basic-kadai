@@ -8,7 +8,24 @@
 </head>
 
 <body>
+   <table>
    <h1>投稿一覧</h1>
+   <thead>
+      <tr>
+         <th>タイトル</th>
+         <th>本文</th>
+      </tr>
+   </thead>
+
+   <tbody>
+      @foreach ($posts as $post)
+      <tr>
+         <td>{{ $post->title }}</td>
+         <td>{{ $post->content }}</td>
+      </tr>
+      @endforeach
+   </tbody>
+   </table>
 </body>
 
 </html>
