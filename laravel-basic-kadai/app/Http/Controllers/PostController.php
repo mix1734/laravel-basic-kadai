@@ -18,4 +18,22 @@ class PostController extends Controller{
 
         return view('posts.show', compact('posts'));
     }
+
+    public function create() {
+        return view('posts.create');
+    }
+
+    public function store(Request $request) {
+        $request->validate([
+            'title' => 'required|max:20',
+            'content' => 'required|max:200',
+        ]);
+
+        DB::table('posts')->insert([
+            'title' => $request->input('title'),
+            'content' => $request->input('content'),
+        ]);
+
+        return redirect()->route('posts.index');
+    }        
 }
